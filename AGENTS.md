@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The 3D hero scene (`src/components/site/HeroScene.tsx`) loads only through `React.lazy` inside `<ClientOnly>`; never import three.js or R3F statically from a route. Why: the page is server-rendered and WebGL needs a browser.
+- Per-frame 3D and tilt motion writes to refs and CSS variables, never React state. Why: state updates in a frame loop re-render 60 times a second.
+- Booking choices and rules live in `src/lib/booking.ts` and are shared by the form and the server function. Why: one source of truth for what can be booked.
+- Visitors save bookings through `createBooking` (`src/lib/booking.functions.ts`) with the publishable key; the `bookings` table allows inserts only, with no public reads. Why: bookings hold personal details.

@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vitest";
+
+import { bookingSchema, earliestBookingDate, isBookableDate } from "@/lib/booking";
+
+const today = new Date(2026, 11, 7); // 7 December 2026
+
+const valid = {
+  service: "Signature Home Clean",
+  propertyType: "home",
+  date: "2026-12-08",
+  timeSlot: "10:00",
+  fullName: "Thandi Mokoena",
+  email: "thandi@example.com",
+  phone: "+27 82 555 0100",
+  address: "12 Oak Avenue, Sandton",
+};
+
+describe("booking dates", () => {
+  it("opens bookings from tomorrow", () => {
+    expect(earliestBookingDate(today)).toBe("2026-12-08");
+    expect(isBookableDate("2026-12-08", today)).toBe(true);
+  });
+
+  it("refuses today and past days", () => {
+    expect(isBookableDate("2026-12-07", today)).toBe(false);
+    expect(isBookableDate("2026-11-30", today)).toBe(false);
+  });
+
+  it("rolls over the end of the year", () => {
+    expect(earliestBookingDate(new Date(2026, 11, 31))).toBe("2027-01-01");
+  });
+});
+
+describe("booking details", () => {
+  it("accepts a complete booking", () => {
+    expect(bookingSchema.safeParse(valid).success).toBe(true);
+  });
+
+  it("refuses a service or time that is not offered", () => {
+    expect(bookingSchema.safeParse({ ...valid, service: "Car wash" }).success).toBe(false);
+    expect(bookingSchema.safeParse({ ...valid, timeSlot: "23:00" }).success).toBe(false);
+  });
+
+  it("refuses a booking without a way to reach the visitor", () => {
+    expect(bookingSchema.safeParse({ ...valid, email: "not-an-email" }).success).toBe(false);
+    expect(bookingSchema.safeParse({ ...valid, phone: "" }).success).toBe(false);
+  });
+});
