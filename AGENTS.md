@@ -31,7 +31,7 @@ use the editor.
 
 ## Project rules
 
-- The 3D hero scene (`src/components/site/HeroScene.tsx`) loads only through `React.lazy` inside `<ClientOnly>`; never import three.js or R3F statically from a route. Why: the page is server-rendered and WebGL needs a browser.
-- Per-frame 3D and tilt motion writes to refs and CSS variables, never React state. Why: state updates in a frame loop re-render 60 times a second.
+- Motion is CSS only (`.reveal`, `.cover-photo` in `src/styles.css`) and switches off under `prefers-reduced-motion`; no WebGL or animation libraries. Why: the owner's brief puts readability before effects.
+- One font family (`--font-sans`) for headings and body; hierarchy comes from weight and size. Why: the owner's brief asks for consistent typography.
 - Booking choices and rules live in `src/lib/booking.ts` and are shared by the form and the server function. Why: one source of truth for what can be booked.
 - Visitors save bookings through `createBooking` (`src/lib/booking.functions.ts`) with the publishable key; the `bookings` table allows inserts only, with no public reads. Why: bookings hold personal details.

@@ -1,36 +1,24 @@
-import { ClientOnly, createFileRoute } from "@tanstack/react-router";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Building2,
-  Gem,
-  HardHat,
-  Home,
-  KeyRound,
-  Sparkles,
-} from "lucide-react";
-import { lazy, Suspense, type CSSProperties } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { useEffect, useState } from "react";
 
-import detailMarble from "@/assets/detail-marble.jpg";
-import interiorLiving from "@/assets/interior-living.jpg";
+import cleaningDetail from "@/assets/cleaning-detail.jpg";
+import homeMorning from "@/assets/home-morning.jpg";
+import officeDaylight from "@/assets/office-daylight.jpg";
 import { BookingForm } from "@/components/site/BookingForm";
-import { BrandMark } from "@/components/site/BrandMark";
 import { Reveal } from "@/components/site/Reveal";
-import { TiltCard } from "@/components/site/TiltCard";
 import { Button } from "@/components/ui/button";
-
-// The 3D scene needs a browser, so it loads after the page itself.
-const HeroScene = lazy(() => import("@/components/site/HeroScene"));
+import { cn } from "@/lib/utils";
 
 const DESCRIPTION =
-  "Lustre & Co. brings a five-star standard of clean to fine homes and workplaces. Choose your service, day and time, and book online in a minute.";
+  "Lustre & Co. cleans homes and workplaces to a consistently high standard. Choose your service, day and time, and book online in about a minute.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Lustre & Co. — Luxury Cleaning for Homes and Workplaces" },
+      { title: "Lustre & Co. — Cleaning for Homes and Workplaces" },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "Lustre & Co. — Luxury Cleaning for Homes and Workplaces" },
+      { property: "og:title", content: "Lustre & Co. — Cleaning for Homes and Workplaces" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -41,86 +29,95 @@ export const Route = createFileRoute("/")({
 
 const services = [
   {
-    icon: Home,
     name: "Signature Home Clean",
-    text: "A recurring, room-by-room ritual that keeps your home effortlessly immaculate.",
+    text: "A regular, room-by-room clean that keeps your home in order week after week.",
   },
   {
-    icon: Sparkles,
     name: "Deep Restoration Clean",
-    text: "Every surface, edge and hidden corner returned to the way it looked on day one.",
+    text: "A thorough top-to-bottom clean, including the edges and corners that usually get missed.",
   },
   {
-    icon: Building2,
     name: "Executive Office Care",
-    text: "Discreet, after-hours care for offices, studios and boutiques that receive guests.",
+    text: "After-hours cleaning for offices, studios and shops, so the space is ready before your team arrives.",
   },
   {
-    icon: HardHat,
     name: "After-Build Reveal",
-    text: "Dust, residue and builders' traces removed so the finished space can finally be seen.",
+    text: "Dust, residue and builders' marks removed once the work is finished.",
   },
   {
-    icon: KeyRound,
     name: "Move-In & Move-Out",
-    text: "Hand over the keys, or receive them, to a space that feels entirely new.",
+    text: "A complete clean of an empty property, ready for handover or for your first night.",
   },
   {
-    icon: Gem,
     name: "Fine Surfaces & Upholstery",
-    text: "Specialist attention for marble, brass, timber, glass and delicate fabrics.",
+    text: "Careful treatment for stone, timber, glass and fabric, using products suited to each.",
   },
+];
+
+const standards = [
+  [
+    "The details get done",
+    "Skirtings, switches, taps and glass — the things you notice when they're missed.",
+  ],
+  [
+    "The right product for the surface",
+    "Stone, timber and fabric are each cleaned with what suits them.",
+  ],
+  ["A team you recognise", "The same people wherever possible, working around your day."],
 ];
 
 const steps = [
   {
-    title: "Reserve",
-    text: "Pick your service, a day and a time that suits you. It takes about a minute.",
+    title: "Book online",
+    text: "Pick your service, a day and an arrival time. It takes about a minute.",
   },
   {
-    title: "We prepare",
-    text: "We confirm the details with you and tailor the visit to your space and its finishes.",
+    title: "We confirm with you",
+    text: "We get in touch to check the details and anything particular about your space.",
   },
   {
-    title: "The reveal",
-    text: "Your team arrives on time, works quietly and leaves every room gleaming.",
+    title: "We clean",
+    text: "Your team arrives at the agreed time, does the work properly and locks up after.",
   },
-];
-
-const marquee = [
-  "Private residences",
-  "Penthouses",
-  "Executive offices",
-  "Boutiques",
-  "Studios",
-  "Guest houses",
-  "Show homes",
 ];
 
 function Header() {
+  // The bar sits clear over the cover photo and turns solid once the page scrolls.
+  const [solid, setSolid] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setSolid(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/60 backdrop-blur-xl">
-      <div className="mx-auto grid h-16 max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 sm:px-8 md:flex md:justify-between">
-        <a href="#top" className="flex min-w-0 items-center gap-2.5">
-          <BrandMark className="shrink-0" />
-          <span className="truncate font-display text-2xl tracking-wide">Lustre &amp; Co.</span>
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
+        solid
+          ? "border-border bg-background text-foreground"
+          : "border-transparent bg-transparent text-on-image",
+      )}
+    >
+      <div className="mx-auto grid h-16 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 sm:px-8 md:flex md:justify-between">
+        <a href="#top" className="min-w-0 truncate text-lg font-extrabold tracking-tight">
+          Lustre &amp; Co.
         </a>
-        <nav
-          aria-label="Main"
-          className="hidden items-center gap-9 text-xs uppercase tracking-[0.24em] text-muted-foreground md:flex"
-        >
-          <a href="#services" className="transition-colors hover:text-gold">
+        <nav aria-label="Main" className="hidden items-center gap-8 text-sm font-medium md:flex">
+          <a href="#services" className="opacity-80 transition-opacity hover:opacity-100">
             Services
           </a>
-          <a href="#standard" className="transition-colors hover:text-gold">
+          <a href="#standard" className="opacity-80 transition-opacity hover:opacity-100">
             Our standard
           </a>
-          <a href="#process" className="transition-colors hover:text-gold">
+          <a href="#process" className="opacity-80 transition-opacity hover:opacity-100">
             How it works
           </a>
         </nav>
-        <Button asChild variant="luxe" size="pill" className="shrink-0">
-          <a href="#book">Book now</a>
+        <Button asChild variant={solid ? "default" : "onImage"} className="shrink-0 font-semibold">
+          <a href="#book">Book a cleaning</a>
         </Button>
       </div>
     </header>
@@ -129,100 +126,87 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="top" className="relative isolate flex min-h-svh items-center overflow-hidden">
-      <div className="absolute inset-0 -z-20 bg-veil" />
-      <div className="absolute inset-0 -z-10">
-        <ClientOnly fallback={null}>
-          <Suspense fallback={null}>
-            <HeroScene />
-          </Suspense>
-        </ClientOnly>
-      </div>
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-background to-transparent" />
+    <section
+      id="top"
+      className="relative isolate flex min-h-[min(100svh,52rem)] items-end overflow-hidden"
+    >
+      <img
+        src={homeMorning}
+        alt="A tidy open-plan living room and kitchen in morning light"
+        fetchPriority="high"
+        width={1792}
+        height={1008}
+        className="cover-photo absolute inset-0 -z-20 size-full object-cover"
+      />
+      {/* Darkens only the side and foot of the photo that the text sits on. */}
+      <div className="absolute inset-0 -z-10 bg-linear-to-r from-scrim/75 via-scrim/35 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t from-scrim/55 to-transparent" />
 
-      <div className="mx-auto w-full max-w-7xl px-5 pt-28 pb-24 sm:px-8">
-        <div className="max-w-2xl">
-          <p className="eyebrow">Luxury cleaning · Homes &amp; workplaces</p>
-          <h1 className="mt-7 font-display text-6xl leading-[0.95] font-medium text-balance sm:text-7xl lg:text-8xl">
-            The art of an <em className="text-gradient-gold font-normal">immaculate</em> space.
-          </h1>
-          <p className="mt-8 max-w-md text-lg leading-relaxed text-muted-foreground">
-            Meticulous, discreet cleaning for the places that matter most to you — finished to a
-            five-star standard, every single visit.
-          </p>
-          <div className="mt-11 flex flex-wrap items-center gap-4">
-            <Button asChild variant="luxe" size="xl">
-              <a href="#book">
-                Book a cleaning <ArrowUpRight />
-              </a>
-            </Button>
-            <Button asChild variant="ghostLuxe" size="xl">
-              <a href="#services">Explore services</a>
-            </Button>
-          </div>
+      <div className="mx-auto w-full max-w-6xl px-5 pt-32 pb-14 text-on-image sm:px-8 sm:pb-20">
+        <h1 className="max-w-3xl text-[2.75rem] font-extrabold text-balance sm:text-6xl lg:text-7xl">
+          A properly clean space, every time.
+        </h1>
+        <p className="mt-6 max-w-lg text-lg text-on-image/85">
+          Careful, reliable cleaning for homes and workplaces. Choose a day and time that suits you,
+          and we take care of the rest.
+        </p>
+        <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <Button asChild variant="onImage" size="xl">
+            <a href="#book">
+              Book a cleaning <ArrowRight />
+            </a>
+          </Button>
+          <a
+            href="#services"
+            className="text-[0.9375rem] font-semibold underline decoration-on-image/40 underline-offset-[6px] transition-colors hover:decoration-on-image"
+          >
+            See what we do
+          </a>
         </div>
       </div>
-
-      <a
-        href="#services"
-        aria-label="Scroll to services"
-        className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-muted-foreground transition-colors hover:text-gold sm:block"
-      >
-        <ArrowDown className="size-5 animate-bounce" />
-      </a>
     </section>
-  );
-}
-
-function Marquee() {
-  const items = [...marquee, ...marquee];
-  return (
-    <div className="overflow-hidden border-y border-border bg-surface py-5" aria-hidden="true">
-      <div className="flex w-max animate-[drift_40s_linear_infinite] motion-reduce:animate-none">
-        {items.map((item, i) => (
-          <span
-            key={i}
-            className="flex items-center gap-8 pr-8 font-display text-2xl whitespace-nowrap text-muted-foreground italic"
-          >
-            {item}
-            <BrandMark className="size-3" />
-          </span>
-        ))}
-      </div>
-    </div>
   );
 }
 
 function Services() {
   return (
-    <section id="services" className="mx-auto max-w-7xl px-5 py-28 sm:px-8 lg:py-36">
-      <Reveal className="max-w-2xl">
-        <p className="eyebrow">Services</p>
-        <h2 className="mt-5 font-display text-5xl leading-tight font-medium text-balance sm:text-6xl">
-          Care, composed for <em className="text-gradient-gold font-normal">every</em> space.
-        </h2>
-      </Reveal>
+    <section id="services" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-20">
+        <Reveal className="lg:sticky lg:top-28 lg:self-start">
+          <p className="eyebrow">Services</p>
+          <h2 className="mt-3 text-4xl font-bold text-balance sm:text-5xl">
+            Cleaning for homes and for work.
+          </h2>
+          <p className="mt-5 max-w-sm text-muted-foreground">
+            Six services cover most of what our clients need. If yours is something in between, tell
+            us in the booking notes.
+          </p>
+        </Reveal>
 
-      <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {services.map(({ icon: Icon, name, text }, i) => (
-          <Reveal key={name} delay={(i % 3) * 110}>
-            <TiltCard className="rounded-xl border border-border bg-card/70 p-8 shadow-deep hover:border-gold/50">
-              <div className="tilt-lift">
-                <span className="flex size-12 items-center justify-center rounded-full border border-gold/40 text-gold">
-                  <Icon className="size-5" strokeWidth={1.25} />
+        <ul className="border-t border-border">
+          {services.map((service, i) => (
+            <li key={service.name} className="border-b border-border">
+              <Reveal
+                delay={i * 50}
+                className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-4 py-7 sm:grid-cols-[2.75rem_minmax(0,1fr)_auto] sm:items-baseline"
+              >
+                <span className="text-sm font-medium text-muted-foreground tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-8 font-display text-3xl">{name}</h3>
-                <p className="mt-3 leading-relaxed text-muted-foreground">{text}</p>
+                <div className="min-w-0">
+                  <h3 className="text-xl font-bold">{service.name}</h3>
+                  <p className="mt-2 max-w-md text-muted-foreground">{service.text}</p>
+                </div>
                 <a
                   href="#book"
-                  className="mt-8 inline-flex items-center gap-2 text-xs tracking-[0.22em] text-gold uppercase transition-opacity hover:opacity-80"
+                  className="col-start-2 mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline sm:col-start-3 sm:mt-0"
                 >
-                  Book this <ArrowUpRight className="size-4" />
+                  Book <ArrowRight className="size-4" />
                 </a>
-              </div>
-            </TiltCard>
-          </Reveal>
-        ))}
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -230,70 +214,44 @@ function Services() {
 
 function Standard() {
   return (
-    <section id="standard" className="relative overflow-hidden bg-surface">
-      <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 py-28 sm:px-8 lg:grid-cols-2 lg:py-36">
-        <Reveal className="relative mx-auto w-full max-w-md lg:mx-0">
-          <div className="tilt-scene">
-            <div
-              className="float-slow overflow-hidden rounded-xl shadow-deep"
-              style={{ "--tilt-y": "9deg" } as CSSProperties}
-            >
-              <img
-                src={interiorLiving}
-                alt="A spotless penthouse living room with a polished marble floor at dusk"
-                width={1152}
-                height={1440}
-                loading="lazy"
-                className="aspect-4/5 w-full object-cover"
-              />
-            </div>
-          </div>
-          <div className="absolute -right-4 -bottom-10 w-2/5 overflow-hidden rounded-lg border border-gold/40 shadow-deep sm:-right-10">
-            <img
-              src={detailMarble}
-              alt="A gleaming green marble basin with a brushed brass tap"
-              width={1152}
-              height={1440}
-              loading="lazy"
-              className="aspect-4/5 w-full object-cover"
-            />
-          </div>
+    <section id="standard" className="bg-surface">
+      <div className="mx-auto grid max-w-6xl gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-20 lg:py-32">
+        <Reveal className="grid grid-cols-[minmax(0,5fr)_minmax(0,3fr)] items-end gap-4">
+          <img
+            src={officeDaylight}
+            alt="A clean meeting room and office in daylight"
+            width={1536}
+            height={1024}
+            loading="lazy"
+            className="aspect-4/3 w-full rounded-md object-cover"
+          />
+          <img
+            src={cleaningDetail}
+            alt="Folded cleaning cloths and a spray bottle on a stone worktop"
+            width={1152}
+            height={1440}
+            loading="lazy"
+            className="aspect-3/4 w-full rounded-md object-cover"
+          />
         </Reveal>
 
-        <Reveal delay={120}>
+        <Reveal delay={100} className="lg:pt-6">
           <p className="eyebrow">Our standard</p>
-          <h2 className="mt-5 font-display text-5xl leading-tight font-medium text-balance sm:text-6xl">
-            Clean you can see. <em className="text-gradient-gold font-normal">Calm</em> you can
-            feel.
+          <h2 className="mt-3 text-4xl font-bold text-balance sm:text-5xl">
+            The same care on every visit.
           </h2>
-          <p className="mt-7 max-w-lg text-lg leading-relaxed text-muted-foreground">
-            We treat every space the way a fine hotel treats its best suite: methodically, quietly
-            and with real respect for the materials in it.
+          <p className="mt-5 max-w-lg text-muted-foreground">
+            A good clean is mostly about consistency. We work to a set method, so your space looks
+            the same after the tenth visit as it did after the first.
           </p>
-          <ul className="mt-10 grid gap-6">
-            {[
-              [
-                "Detail, first",
-                "Edges, fittings, reflections — the small things that make a room feel finished.",
-              ],
-              [
-                "Gentle on your finishes",
-                "Products and methods matched to marble, timber, brass and fabric.",
-              ],
-              [
-                "Discreet by nature",
-                "The same trusted team, working around your day and your privacy.",
-              ],
-            ].map(([title, text]) => (
-              <li key={title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-5">
-                <BrandMark className="mt-1.5 size-4 shrink-0" />
-                <div className="min-w-0">
-                  <h3 className="font-display text-2xl">{title}</h3>
-                  <p className="mt-1 text-muted-foreground">{text}</p>
-                </div>
-              </li>
+          <dl className="mt-10 grid gap-7">
+            {standards.map(([title, text]) => (
+              <div key={title} className="border-l-2 border-accent pl-5">
+                <dt className="font-bold">{title}</dt>
+                <dd className="mt-1 text-muted-foreground">{text}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </Reveal>
       </div>
     </section>
@@ -302,20 +260,20 @@ function Standard() {
 
 function Process() {
   return (
-    <section id="process" className="mx-auto max-w-7xl px-5 py-28 sm:px-8 lg:py-36">
-      <Reveal className="max-w-2xl">
+    <section id="process" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
+      <Reveal className="max-w-xl">
         <p className="eyebrow">How it works</p>
-        <h2 className="mt-5 font-display text-5xl leading-tight font-medium text-balance sm:text-6xl">
-          Three steps to a space that <em className="text-gradient-gold font-normal">shines</em>.
+        <h2 className="mt-3 text-4xl font-bold text-balance sm:text-5xl">
+          Booked in a minute, sorted from there.
         </h2>
       </Reveal>
-      <ol className="mt-16 grid gap-10 md:grid-cols-3">
+      <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
         {steps.map((step, i) => (
           <li key={step.title}>
-            <Reveal delay={i * 130} className="border-t border-border pt-8">
-              <span className="text-gradient-gold font-display text-7xl italic">0{i + 1}</span>
-              <h3 className="mt-4 font-display text-3xl">{step.title}</h3>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{step.text}</p>
+            <Reveal delay={i * 90} className="border-t border-foreground pt-6">
+              <span className="text-sm font-medium text-muted-foreground">Step {i + 1}</span>
+              <h3 className="mt-3 text-xl font-bold">{step.title}</h3>
+              <p className="mt-2 text-muted-foreground">{step.text}</p>
             </Reveal>
           </li>
         ))}
@@ -326,21 +284,20 @@ function Process() {
 
 function Booking() {
   return (
-    <section id="book" className="relative isolate overflow-hidden bg-surface">
-      <div className="absolute inset-0 -z-10 bg-veil opacity-70" />
-      <div className="mx-auto grid max-w-7xl gap-16 px-5 py-28 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:py-36">
+    <section id="book" className="bg-surface">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-20 lg:py-32">
         <Reveal>
           <p className="eyebrow">Book a cleaning</p>
-          <h2 className="mt-5 font-display text-5xl leading-tight font-medium text-balance sm:text-6xl">
-            Reserve your <em className="text-gradient-gold font-normal">moment</em> of calm.
+          <h2 className="mt-3 text-4xl font-bold text-balance sm:text-5xl">
+            Choose your day and time.
           </h2>
-          <p className="mt-7 max-w-md text-lg leading-relaxed text-muted-foreground">
-            Choose the service, the day and the time. We'll confirm with you personally before your
-            visit.
+          <p className="mt-5 max-w-sm text-muted-foreground">
+            Tell us what needs cleaning and when. We'll contact you to confirm before the visit —
+            nothing is charged online.
           </p>
         </Reveal>
-        <Reveal delay={120}>
-          <div className="rounded-xl border border-border bg-card/80 p-7 shadow-deep backdrop-blur-sm sm:p-11">
+        <Reveal delay={100}>
+          <div className="rounded-lg border border-border bg-card p-6 sm:p-10">
             <BookingForm />
           </div>
         </Reveal>
@@ -352,13 +309,12 @@ function Booking() {
 function Footer() {
   return (
     <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-5 py-10 text-sm text-muted-foreground sm:flex-row sm:px-8">
-        <div className="flex items-center gap-2.5">
-          <BrandMark className="size-4" />
-          <span className="font-display text-xl text-foreground">Lustre &amp; Co.</span>
-        </div>
-        <p>Luxury cleaning for homes and workplaces.</p>
-        <a href="#book" className="text-xs tracking-[0.22em] text-gold uppercase hover:opacity-80">
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-10 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <p>
+          <span className="font-extrabold text-foreground">Lustre &amp; Co.</span> — Cleaning for
+          homes and workplaces.
+        </p>
+        <a href="#book" className="font-semibold text-foreground hover:underline">
           Book a cleaning
         </a>
       </div>
@@ -372,7 +328,6 @@ function Index() {
       <Header />
       <main>
         <Hero />
-        <Marquee />
         <Services />
         <Standard />
         <Process />

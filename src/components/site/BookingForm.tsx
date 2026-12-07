@@ -21,14 +21,13 @@ import { cn } from "@/lib/utils";
 type Errors = Partial<Record<keyof BookingInput | "form", string>>;
 
 const fieldClass =
-  "h-12 rounded-none border-0 border-b border-input bg-transparent px-0 text-base shadow-none focus-visible:border-gold focus-visible:ring-0";
+  "h-11 rounded-md border border-input bg-card px-3 text-base shadow-none focus-visible:ring-2 focus-visible:ring-ring md:text-base";
 
 const choiceClass =
-  "cursor-pointer border px-4 py-3 text-sm tracking-wide transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring";
+  "cursor-pointer rounded-md border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring";
 
-const selectedChoice = "border-gold bg-gold/10 text-gold";
-const idleChoice =
-  "border-input text-muted-foreground hover:border-foreground/40 hover:text-foreground";
+const selectedChoice = "border-foreground bg-foreground text-background";
+const idleChoice = "border-input bg-card text-foreground hover:bg-secondary";
 
 function formatDate(date: string) {
   const [y, m, d] = date.split("-").map(Number);
@@ -109,17 +108,17 @@ export function BookingForm() {
   if (confirmed) {
     return (
       <div role="status" className="flex flex-col items-start gap-6 py-6">
-        <span className="flex size-14 items-center justify-center rounded-full bg-gradient-gold text-primary-foreground shadow-gold">
+        <span className="flex size-12 items-center justify-center rounded-full bg-accent text-accent-foreground">
           <CalendarCheck className="size-6" />
         </span>
-        <h3 className="font-display text-4xl">Your clean is reserved.</h3>
+        <h3 className="text-3xl font-bold">Your clean is reserved.</h3>
         <p className="max-w-md text-muted-foreground">
           {confirmed.service} on {formatDate(confirmed.date)} at {confirmed.timeSlot}. We'll be in
           touch at {confirmed.email} to confirm the details.
         </p>
         <Button
-          variant="ghostLuxe"
-          size="pill"
+          variant="quiet"
+          size="lg"
           onClick={() => {
             setConfirmed(null);
             setDate("");
@@ -136,7 +135,7 @@ export function BookingForm() {
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-9">
       <fieldset className="grid gap-3">
-        <legend className="eyebrow mb-3">01 — The space</legend>
+        <legend className="mb-2 text-sm font-semibold">Where are we cleaning?</legend>
         <div className="grid grid-cols-2 gap-3">
           {(
             [
@@ -163,17 +162,14 @@ export function BookingForm() {
       </fieldset>
 
       <div className="grid gap-3">
-        <Label htmlFor="service" className="eyebrow">
-          02 — The service
+        <Label htmlFor="service" className="text-sm font-semibold">
+          Service
         </Label>
         <select
           id="service"
           value={service}
           onChange={(e) => setService(e.target.value)}
-          className={cn(
-            fieldClass,
-            "w-full cursor-pointer outline-hidden focus-visible:border-gold",
-          )}
+          className={cn(fieldClass, "w-full cursor-pointer outline-hidden")}
         >
           {SERVICES.map((s) => (
             <option key={s} value={s} className="bg-card text-foreground">
@@ -185,8 +181,8 @@ export function BookingForm() {
 
       <div className="grid gap-6">
         <div className="grid gap-3">
-          <Label htmlFor="date" className="eyebrow">
-            03 — The day
+          <Label htmlFor="date" className="text-sm font-semibold">
+            Day
           </Label>
           <Input
             id="date"
@@ -198,13 +194,13 @@ export function BookingForm() {
               clearError("date");
             }}
             aria-invalid={Boolean(errors.date)}
-            className={cn(fieldClass, "scheme-dark")}
+            className={fieldClass}
           />
           {errors.date && <p className="text-sm text-destructive">{errors.date}</p>}
         </div>
 
         <fieldset className="grid gap-3">
-          <legend className="eyebrow mb-3">04 — The time</legend>
+          <legend className="mb-2 text-sm font-semibold">Arrival time</legend>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
             {TIME_SLOTS.map((slot) => (
               <button
@@ -226,10 +222,10 @@ export function BookingForm() {
       </div>
 
       <div className="grid gap-6">
-        <p className="eyebrow">05 — Your details</p>
+        <p className="text-sm font-semibold">Your details</p>
         <div className="grid gap-6 sm:grid-cols-2">
           <div className="grid gap-1">
-            <Label htmlFor="fullName" className="text-xs text-muted-foreground">
+            <Label htmlFor="fullName" className="text-sm font-medium">
               Full name
             </Label>
             <Input
@@ -246,7 +242,7 @@ export function BookingForm() {
             {errors.fullName && <p className="text-sm text-destructive">{errors.fullName}</p>}
           </div>
           <div className="grid gap-1">
-            <Label htmlFor="phone" className="text-xs text-muted-foreground">
+            <Label htmlFor="phone" className="text-sm font-medium">
               Phone
             </Label>
             <Input
@@ -265,7 +261,7 @@ export function BookingForm() {
           </div>
         </div>
         <div className="grid gap-1">
-          <Label htmlFor="email" className="text-xs text-muted-foreground">
+          <Label htmlFor="email" className="text-sm font-medium">
             Email
           </Label>
           <Input
@@ -283,7 +279,7 @@ export function BookingForm() {
           {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
         </div>
         <div className="grid gap-1">
-          <Label htmlFor="address" className="text-xs text-muted-foreground">
+          <Label htmlFor="address" className="text-sm font-medium">
             Address to be cleaned
           </Label>
           <Input
@@ -300,7 +296,7 @@ export function BookingForm() {
           {errors.address && <p className="text-sm text-destructive">{errors.address}</p>}
         </div>
         <div className="grid gap-1">
-          <Label htmlFor="notes" className="text-xs text-muted-foreground">
+          <Label htmlFor="notes" className="text-sm font-medium">
             Anything we should know? (optional)
           </Label>
           <Textarea
@@ -309,7 +305,7 @@ export function BookingForm() {
             maxLength={1000}
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            className="resize-none rounded-none border-0 border-b border-input bg-transparent px-0 text-base shadow-none focus-visible:border-gold focus-visible:ring-0"
+            className="resize-none rounded-md border border-input bg-card px-3 py-2 text-base shadow-none focus-visible:ring-2 focus-visible:ring-ring md:text-base"
           />
         </div>
       </div>
@@ -322,7 +318,7 @@ export function BookingForm() {
 
       <Button
         type="submit"
-        variant="luxe"
+        variant="default"
         size="xl"
         disabled={mutation.isPending}
         className="w-full sm:w-fit"

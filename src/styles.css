@@ -70,57 +70,50 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --color-gold: var(--gold);
-  --color-gold-soft: var(--gold-soft);
+  --color-on-image: var(--on-image);
+  --color-scrim: var(--scrim);
   --color-surface: var(--surface);
-  --font-display: "Cormorant Garamond", "Times New Roman", serif;
-  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  color-scheme: dark;
-  --radius: 0.25rem;
-  --background: oklch(0.155 0.022 178);
-  --foreground: oklch(0.955 0.018 90);
-  --surface: oklch(0.19 0.026 178);
-  --card: oklch(0.205 0.028 178);
-  --card-foreground: oklch(0.955 0.018 90);
-  --popover: oklch(0.205 0.028 178);
-  --popover-foreground: oklch(0.955 0.018 90);
-  --gold: oklch(0.82 0.105 84);
-  --gold-soft: oklch(0.9 0.07 88);
-  --primary: oklch(0.82 0.105 84);
-  --primary-foreground: oklch(0.17 0.025 178);
-  --secondary: oklch(0.25 0.03 178);
-  --secondary-foreground: oklch(0.955 0.018 90);
-  --muted: oklch(0.23 0.026 178);
-  --muted-foreground: oklch(0.76 0.025 110);
-  --accent: oklch(0.27 0.035 178);
-  --accent-foreground: oklch(0.955 0.018 90);
-  --destructive: oklch(0.7 0.19 22);
-  --destructive-foreground: oklch(0.98 0.003 90);
-  --border: oklch(1 0 0 / 11%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.82 0.105 84);
-  --chart-1: oklch(0.82 0.105 84);
-  --chart-2: oklch(0.7 0.1 178);
-  --chart-3: oklch(0.9 0.07 88);
-  --chart-4: oklch(0.6 0.08 200);
-  --chart-5: oklch(0.75 0.12 60);
-  --sidebar: oklch(0.19 0.026 178);
-  --sidebar-foreground: oklch(0.955 0.018 90);
-  --sidebar-primary: oklch(0.82 0.105 84);
-  --sidebar-primary-foreground: oklch(0.17 0.025 178);
-  --sidebar-accent: oklch(0.27 0.035 178);
-  --sidebar-accent-foreground: oklch(0.955 0.018 90);
-  --sidebar-border: oklch(1 0 0 / 11%);
-  --sidebar-ring: oklch(0.82 0.105 84);
-
-  --gradient-gold: linear-gradient(120deg, oklch(0.9 0.07 88), oklch(0.82 0.105 84) 45%, oklch(0.7 0.1 70));
-  --gradient-veil: radial-gradient(60% 55% at 70% 40%, color-mix(in oklab, var(--gold) 16%, transparent), transparent 70%),
-    radial-gradient(50% 50% at 10% 90%, oklch(0.3 0.06 185 / 55%), transparent 70%);
-  --shadow-gold: 0 18px 50px -18px color-mix(in oklab, var(--gold) 55%, transparent);
-  --shadow-deep: 0 40px 80px -30px oklch(0 0 0 / 70%);
+  --radius: 0.375rem;
+  /* Warm paper, soft ink and one quiet green: the photography carries the colour. */
+  --background: oklch(0.985 0.004 85);
+  --foreground: oklch(0.21 0.008 70);
+  --surface: oklch(0.955 0.007 85);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.008 70);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.008 70);
+  --primary: oklch(0.23 0.01 70);
+  --primary-foreground: oklch(0.985 0.004 85);
+  --secondary: oklch(0.94 0.008 85);
+  --secondary-foreground: oklch(0.21 0.008 70);
+  --muted: oklch(0.955 0.007 85);
+  --muted-foreground: oklch(0.47 0.01 70);
+  --accent: oklch(0.42 0.045 155);
+  --accent-foreground: oklch(0.985 0.004 85);
+  --destructive: oklch(0.52 0.19 27);
+  --destructive-foreground: oklch(0.985 0.004 85);
+  --border: oklch(0.89 0.008 85);
+  --input: oklch(0.82 0.01 85);
+  --ring: oklch(0.42 0.045 155);
+  --on-image: oklch(0.985 0.004 85);
+  --scrim: oklch(0.16 0.01 70);
+  --chart-1: oklch(0.42 0.045 155);
+  --chart-2: oklch(0.6 0.05 155);
+  --chart-3: oklch(0.47 0.01 70);
+  --chart-4: oklch(0.72 0.06 85);
+  --chart-5: oklch(0.3 0.01 70);
+  --sidebar: oklch(0.955 0.007 85);
+  --sidebar-foreground: oklch(0.21 0.008 70);
+  --sidebar-primary: oklch(0.23 0.01 70);
+  --sidebar-primary-foreground: oklch(0.985 0.004 85);
+  --sidebar-accent: oklch(0.94 0.008 85);
+  --sidebar-accent-foreground: oklch(0.21 0.008 70);
+  --sidebar-border: oklch(0.89 0.008 85);
+  --sidebar-ring: oklch(0.42 0.045 155);
 }
 
 @layer base {
@@ -136,91 +129,36 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-weight: 300;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.025em;
+    line-height: 1.1;
   }
 
   section[id] {
     scroll-margin-top: 5rem;
   }
-
-  ::selection {
-    background: color-mix(in oklab, var(--gold) 45%, transparent);
-  }
 }
 
-@utility bg-gradient-gold {
-  background-image: var(--gradient-gold);
-}
-
-@utility bg-veil {
-  background-image: var(--gradient-veil);
-}
-
-@utility text-gradient-gold {
-  background-image: var(--gradient-gold);
-  background-clip: text;
-  color: transparent;
-}
-
-@utility shadow-gold {
-  box-shadow: var(--shadow-gold);
-}
-
-@utility shadow-deep {
-  box-shadow: var(--shadow-deep);
-}
-
+/* Small label above a heading. */
 @utility eyebrow {
-  font-size: 0.72rem;
-  letter-spacing: 0.34em;
-  text-transform: uppercase;
-  color: var(--gold);
-  font-weight: 400;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent);
 }
 
-/* 3D tilt cards: the card rotates toward the pointer and a soft glare follows it. */
-.tilt-scene {
-  perspective: 1100px;
-}
-
-.tilt-card {
-  position: relative;
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transform-style: preserve-3d;
-  transition:
-    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-    border-color 0.35s ease;
-  will-change: transform;
-}
-
-.tilt-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: var(--glare, 0);
-  transition: opacity 0.35s ease;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in oklab, var(--gold) 22%, transparent),
-    transparent 60%
-  );
-}
-
-.tilt-lift {
-  transform: translateZ(40px);
-}
-
-/* Scroll reveals */
+/* Sections ease in once as they scroll into view. */
 .reveal {
   opacity: 0;
-  transform: translateY(28px) rotateX(8deg);
-  transform-origin: 50% 100%;
+  transform: translateY(16px);
   transition:
-    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 0.7s ease-out,
+    transform 0.7s ease-out;
   transition-delay: var(--delay, 0ms);
 }
 
@@ -229,27 +167,18 @@
   transform: none;
 }
 
-@keyframes drift {
+/* The cover photo settles very slowly, like a held camera shot. */
+@keyframes settle {
   from {
-    transform: translateX(0);
+    transform: scale(1.06);
   }
   to {
-    transform: translateX(-50%);
+    transform: scale(1);
   }
 }
 
-@keyframes float-slow {
-  0%,
-  100% {
-    transform: translateY(0) rotateY(var(--tilt-y, 0deg));
-  }
-  50% {
-    transform: translateY(-14px) rotateY(var(--tilt-y, 0deg));
-  }
-}
-
-.float-slow {
-  animation: float-slow 7s ease-in-out infinite;
+.cover-photo {
+  animation: settle 14s ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -261,10 +190,7 @@
     transform: none;
     transition: none;
   }
-  .tilt-card {
-    transform: none;
-  }
-  .float-slow {
+  .cover-photo {
     animation: none;
   }
 }

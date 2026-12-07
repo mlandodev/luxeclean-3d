@@ -81,11 +81,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lustre & Co. — Luxury Cleaning for Homes and Workplaces" },
-      { name: "description", content: "Lustre & Co. is a luxury cleaning company for fine homes and workplaces. Meticulous, discreet, tailored to you." },
+      { title: "Lustre & Co. — Cleaning for Homes and Workplaces" },
+      {
+        name: "description",
+        content:
+          "Lustre & Co. cleans homes and workplaces to a consistently high standard. Book your service, day and time online.",
+      },
       { name: "author", content: "Lustre & Co." },
-      { property: "og:title", content: "Lustre & Co. — Luxury Cleaning" },
-      { property: "og:description", content: "Lustre & Co. is a luxury cleaning company for fine homes and workplaces. Meticulous, discreet, tailored to you." },
+      { property: "og:title", content: "Lustre & Co. — Cleaning for Homes and Workplaces" },
+      {
+        property: "og:description",
+        content:
+          "Lustre & Co. cleans homes and workplaces to a consistently high standard. Book your service, day and time online.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -99,7 +107,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap",
       },
     ],
   }),
