@@ -29,15 +29,17 @@ export function earliestBookingDate(today: Date): string {
   return toDateString(next);
 }
 
+const calendarDate = z.iso.date("Choose a date");
+
 /** A visitor can book any day from tomorrow onward, never today or the past. */
 export function isBookableDate(date: string, today: Date): boolean {
-  return /^\d{4}-\d{2}-\d{2}$/.test(date) && date >= earliestBookingDate(today);
+  return calendarDate.safeParse(date).success && date >= earliestBookingDate(today);
 }
 
 export const bookingSchema = z.object({
   service: z.enum(SERVICES, { message: "Choose a service" }),
   propertyType: z.enum(PROPERTY_TYPES),
-  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a date"),
+  date: calendarDate,
   timeSlot: z.enum(TIME_SLOTS, { message: "Choose a time" }),
   fullName: z.string().trim().min(2, "Enter your name").max(120),
   email: z.string().trim().email("Enter a valid email").max(200),
