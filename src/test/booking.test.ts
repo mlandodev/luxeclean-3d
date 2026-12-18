@@ -29,6 +29,17 @@ describe("booking dates", () => {
   it("rolls over the end of the year", () => {
     expect(earliestBookingDate(new Date(2026, 11, 31))).toBe("2027-01-01");
   });
+
+  it.each(["2027-02-29", "2027-04-31", "2027-13-01"])("rejects the invalid date %s", (date) => {
+    expect(isBookableDate(date, today)).toBe(false);
+    expect(bookingSchema.safeParse({ ...valid, date }).success).toBe(false);
+  });
+
+  it("accepts leap day in a leap year", () => {
+    const date = "2028-02-29";
+    expect(isBookableDate(date, today)).toBe(true);
+    expect(bookingSchema.safeParse({ ...valid, date }).success).toBe(true);
+  });
 });
 
 describe("booking details", () => {
