@@ -46,7 +46,8 @@ export const bookingSchema = z.object({
   phone: z
     .string()
     .trim()
-    .regex(/^[+\d][\d\s()-]{5,39}$/, "Enter a valid phone number"),
+    .regex(/^[+\d][\d\s()-]{5,39}$/, "Enter a valid phone number")
+    .refine((phone) => phone.replace(/\D/g, "").length >= 6, "Enter at least 6 digits"),
   address: z.string().trim().min(5, "Enter the address to be cleaned").max(300),
   notes: z.string().trim().max(1000).optional(),
 });
