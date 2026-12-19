@@ -52,6 +52,18 @@ describe("booking details", () => {
     expect(bookingSchema.safeParse({ ...valid, timeSlot: "23:00" }).success).toBe(false);
   });
 
+  it.each(["+-----", "0 (1) --", "+12 345"])("rejects a phone with too few digits: %s", (phone) => {
+    const result = bookingSchema.safeParse({ ...valid, phone });
+    expect(result.error?.issues[0]?.path).toEqual(["phone"]);
+  });
+
+  it.each(["123456", "082 555 0100", "+27 (82) 555-0100"])(
+    "keeps phone formatting: %s",
+    (phone) => {
+      expect(bookingSchema.parse({ ...valid, phone }).phone).toBe(phone);
+    },
+  );
+
   it("refuses a booking without a way to reach the visitor", () => {
     expect(bookingSchema.safeParse({ ...valid, email: "not-an-email" }).success).toBe(false);
     expect(bookingSchema.safeParse({ ...valid, phone: "" }).success).toBe(false);
