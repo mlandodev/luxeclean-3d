@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Building2, CalendarCheck, Home } from "lucide-react";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -57,6 +57,17 @@ export function BookingForm() {
     setMinDate(earliestBookingDate(new Date()));
   }, []);
 
+  // Wait for the error descriptions to render. Editing a field should never move focus.
+  const invalidSubmission = useRef<HTMLFormElement | null>(null);
+  useEffect(() => {
+    invalidSubmission.current
+      ?.querySelector<HTMLElement>(
+        'input[aria-invalid="true"], fieldset[aria-invalid="true"] button',
+      )
+      ?.focus();
+    invalidSubmission.current = null;
+  }, [errors]);
+
   const clearError = (key: keyof BookingInput) =>
     setErrors((prev) => {
       if (!prev[key] && !prev.form) return prev;
@@ -69,7 +80,7 @@ export function BookingForm() {
     mutationFn: (input: BookingInput) => book({ data: input }),
   });
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const parsed = bookingSchema.safeParse({
       service,
@@ -94,7 +105,10 @@ export function BookingForm() {
       next.date = "Choose a day from tomorrow onward";
     }
     setErrors(next);
-    if (!parsed.success || Object.keys(next).length > 0) return;
+    if (!parsed.success || Object.keys(next).length > 0) {
+      invalidSubmission.current = e.currentTarget;
+      return;
+    }
 
     mutation.mutate(parsed.data, {
       onSuccess: (result) => {
@@ -194,12 +208,21 @@ export function BookingForm() {
               clearError("date");
             }}
             aria-invalid={Boolean(errors.date)}
+            aria-describedby={errors.date ? "date-error" : undefined}
             className={fieldClass}
           />
-          {errors.date && <p className="text-sm text-destructive">{errors.date}</p>}
+          {errors.date && (
+            <p id="date-error" className="text-sm text-destructive">
+              {errors.date}
+            </p>
+          )}
         </div>
 
-        <fieldset className="grid gap-3">
+        <fieldset
+          aria-invalid={Boolean(errors.timeSlot)}
+          aria-describedby={errors.timeSlot ? "timeSlot-error" : undefined}
+          className="grid gap-3"
+        >
           <legend className="mb-2 text-sm font-semibold">Arrival time</legend>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
             {TIME_SLOTS.map((slot) => (
@@ -217,7 +240,11 @@ export function BookingForm() {
               </button>
             ))}
           </div>
-          {errors.timeSlot && <p className="text-sm text-destructive">{errors.timeSlot}</p>}
+          {errors.timeSlot && (
+            <p id="timeSlot-error" className="text-sm text-destructive">
+              {errors.timeSlot}
+            </p>
+          )}
         </fieldset>
       </div>
 
@@ -237,9 +264,14 @@ export function BookingForm() {
                 clearError("fullName");
               }}
               aria-invalid={Boolean(errors.fullName)}
+              aria-describedby={errors.fullName ? "fullName-error" : undefined}
               className={fieldClass}
             />
-            {errors.fullName && <p className="text-sm text-destructive">{errors.fullName}</p>}
+            {errors.fullName && (
+              <p id="fullName-error" className="text-sm text-destructive">
+                {errors.fullName}
+              </p>
+            )}
           </div>
           <div className="grid gap-1">
             <Label htmlFor="phone" className="text-sm font-medium">
@@ -255,9 +287,14 @@ export function BookingForm() {
                 clearError("phone");
               }}
               aria-invalid={Boolean(errors.phone)}
+              aria-describedby={errors.phone ? "phone-error" : undefined}
               className={fieldClass}
             />
-            {errors.phone && <p className="text-sm text-destructive">{errors.phone}</p>}
+            {errors.phone && (
+              <p id="phone-error" className="text-sm text-destructive">
+                {errors.phone}
+              </p>
+            )}
           </div>
         </div>
         <div className="grid gap-1">
@@ -274,9 +311,14 @@ export function BookingForm() {
               clearError("email");
             }}
             aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? "email-error" : undefined}
             className={fieldClass}
           />
-          {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
+          {errors.email && (
+            <p id="email-error" className="text-sm text-destructive">
+              {errors.email}
+            </p>
+          )}
         </div>
         <div className="grid gap-1">
           <Label htmlFor="address" className="text-sm font-medium">
@@ -291,9 +333,14 @@ export function BookingForm() {
               clearError("address");
             }}
             aria-invalid={Boolean(errors.address)}
+            aria-describedby={errors.address ? "address-error" : undefined}
             className={fieldClass}
           />
-          {errors.address && <p className="text-sm text-destructive">{errors.address}</p>}
+          {errors.address && (
+            <p id="address-error" className="text-sm text-destructive">
+              {errors.address}
+            </p>
+          )}
         </div>
         <div className="grid gap-1">
           <Label htmlFor="notes" className="text-sm font-medium">
