@@ -16,15 +16,13 @@ export function Reveal({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || typeof IntersectionObserver !== "function") return;
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            el.classList.add("is-visible");
-            observer.disconnect();
-          }
-        }
+        // Keep server-rendered content visible until we know it is off screen.
+        const visible = entries.some((entry) => entry.isIntersecting);
+        el.classList.toggle("is-pending", !visible);
+        if (visible) observer.disconnect();
       },
       { threshold: 0.15 },
     );
