@@ -152,19 +152,20 @@
   color: var(--accent);
 }
 
-/* Sections ease in once as they scroll into view. */
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.7s ease-out,
-    transform 0.7s ease-out;
-  transition-delay: var(--delay, 0ms);
-}
+/* Only animate sections that were observed off screen. Never hide keyboard focus. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal:not(:focus-within) {
+    transition:
+      opacity 0.7s ease-out,
+      transform 0.7s ease-out;
+    transition-delay: var(--delay, 0ms);
+  }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
+  .reveal.is-pending:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: none;
+  }
 }
 
 /* The cover photo settles very slowly, like a held camera shot. */
@@ -184,11 +185,6 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
   .cover-photo {
     animation: none;
