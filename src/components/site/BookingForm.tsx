@@ -38,8 +38,12 @@ function formatDate(date: string) {
   });
 }
 
-export function BookingForm() {
-  const [service, setService] = useState<string>(SERVICES[0]);
+type BookingFormProps = {
+  service: string;
+  onServiceChange: (service: string) => void;
+};
+
+export function BookingForm({ service, onServiceChange }: BookingFormProps) {
   const [propertyType, setPropertyType] = useState<"home" | "business">("home");
   const [date, setDate] = useState("");
   const [timeSlot, setTimeSlot] = useState("");
@@ -182,7 +186,7 @@ export function BookingForm() {
         <select
           id="service"
           value={service}
-          onChange={(e) => setService(e.target.value)}
+          onChange={(e) => onServiceChange(e.target.value)}
           className={cn(fieldClass, "w-full cursor-pointer outline-hidden")}
         >
           {SERVICES.map((s) => (

@@ -3,8 +3,9 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 
 import { BookingForm } from "@/components/site/BookingForm";
-import { TIME_SLOTS } from "@/lib/booking";
+import { SERVICES, TIME_SLOTS } from "@/lib/booking";
 import { createBooking } from "@/lib/booking.functions";
+import { Route } from "@/routes/index";
 
 vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
 vi.mock("@/lib/booking.functions", () => ({ createBooking: vi.fn() }));
@@ -12,7 +13,7 @@ vi.mock("@/lib/booking.functions", () => ({ createBooking: vi.fn() }));
 it("links booking errors to their controls and focuses the first error only on submit", () => {
   render(
     <QueryClientProvider client={new QueryClient()}>
-      <BookingForm />
+      <BookingForm service={SERVICES[0]} onServiceChange={vi.fn()} />
     </QueryClientProvider>,
   );
 
@@ -37,5 +38,33 @@ it("links booking errors to their controls and focuses the first error only on s
   expect(firstSlot).toHaveFocus();
   fireEvent.click(firstSlot);
   expect(times).not.toHaveAttribute("aria-describedby");
+  expect(createBooking).not.toHaveBeenCalled();
+});
+
+it("carries each service choice into the booking form without resetting other fields", () => {
+  const Homepage = Route.options.component;
+  if (!Homepage) throw new Error("Missing homepage component");
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <Homepage />
+    </QueryClientProvider>,
+  );
+
+  const service = screen.getByRole("combobox", { name: "Service" });
+  const name = screen.getByLabelText("Full name");
+  fireEvent.change(name, { target: { value: "Test Visitor" } });
+  expect(service).toHaveValue(SERVICES[0]);
+
+  fireEvent.change(service, { target: { value: SERVICES[1] } });
+  expect(service).toHaveValue(SERVICES[1]);
+
+  for (const option of SERVICES) {
+    const link = screen.getByRole("link", { name: `Book ${option}` });
+    expect(link).toHaveAttribute("href", "#book");
+    fireEvent.click(link);
+    expect(service).toHaveValue(option);
+    expect(name).toHaveValue("Test Visitor");
+  }
+
   expect(createBooking).not.toHaveBeenCalled();
 });

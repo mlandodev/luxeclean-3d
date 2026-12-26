@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentProps } from "react";
 
 import cleaningDetail from "@/assets/cleaning-detail.jpg";
 import homeMorning from "@/assets/home-morning.jpg";
@@ -8,6 +8,7 @@ import officeDaylight from "@/assets/office-daylight.jpg";
 import { BookingForm } from "@/components/site/BookingForm";
 import { Reveal } from "@/components/site/Reveal";
 import { Button } from "@/components/ui/button";
+import { SERVICES, type BookingInput } from "@/lib/booking";
 import { cn } from "@/lib/utils";
 
 const DESCRIPTION =
@@ -52,7 +53,7 @@ const services = [
     name: "Fine Surfaces & Upholstery",
     text: "Careful treatment for stone, timber, glass and fabric, using products suited to each.",
   },
-];
+] satisfies { name: BookingInput["service"]; text: string }[];
 
 const standards = [
   [
@@ -168,7 +169,7 @@ function Hero() {
   );
 }
 
-function Services() {
+function Services({ onBook }: { onBook: (service: BookingInput["service"]) => void }) {
   return (
     <section id="services" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 lg:py-32">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-20">
@@ -199,6 +200,8 @@ function Services() {
                 </div>
                 <a
                   href="#book"
+                  aria-label={`Book ${service.name}`}
+                  onClick={() => onBook(service.name)}
                   className="col-start-2 mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline sm:col-start-3 sm:mt-0"
                 >
                   Book <ArrowRight className="size-4" />
@@ -282,7 +285,7 @@ function Process() {
   );
 }
 
-function Booking() {
+function Booking(props: ComponentProps<typeof BookingForm>) {
   return (
     <section id="book" className="bg-surface">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-20 lg:py-32">
@@ -298,7 +301,7 @@ function Booking() {
         </Reveal>
         <Reveal delay={100}>
           <div className="rounded-lg border border-border bg-card p-6 sm:p-10">
-            <BookingForm />
+            <BookingForm {...props} />
           </div>
         </Reveal>
       </div>
@@ -323,15 +326,17 @@ function Footer() {
 }
 
 function Index() {
+  const [service, setService] = useState<string>(SERVICES[0]);
+
   return (
     <div className="min-h-screen bg-background">
       <Header />
       <main>
         <Hero />
-        <Services />
+        <Services onBook={setService} />
         <Standard />
         <Process />
-        <Booking />
+        <Booking service={service} onServiceChange={setService} />
       </main>
       <Footer />
     </div>
