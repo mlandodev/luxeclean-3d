@@ -68,3 +68,36 @@ it("carries each service choice into the booking form without resetting other fi
 
   expect(createBooking).not.toHaveBeenCalled();
 });
+
+it("moves focus to the confirmation and then to the next booking day", async () => {
+  vi.mocked(createBooking).mockResolvedValueOnce({ ok: true });
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <BookingForm service={SERVICES[0]} onServiceChange={vi.fn()} />
+    </QueryClientProvider>,
+  );
+
+  const day = screen.getByLabelText<HTMLInputElement>("Day");
+  expect(day).not.toHaveFocus();
+  fireEvent.change(day, { target: { value: day.min } });
+  fireEvent.click(screen.getByRole("button", { name: TIME_SLOTS[0] }));
+  for (const [label, value] of [
+    ["Full name", "Test Visitor"],
+    ["Phone", "0123456789"],
+    ["Email", "visitor@example.com"],
+    ["Address to be cleaned", "123 Test Street"],
+  ] as const) {
+    fireEvent.change(screen.getByLabelText(label), { target: { value } });
+  }
+
+  const submit = screen.getByRole("button", { name: "Reserve my clean" });
+  submit.focus();
+  fireEvent.click(submit);
+  expect(await screen.findByRole("heading", { name: "Your clean is reserved." })).toHaveFocus();
+
+  const another = screen.getByRole("button", { name: "Book another" });
+  another.focus();
+  fireEvent.click(another);
+  expect(screen.getByLabelText("Day")).toHaveFocus();
+  expect(screen.getByLabelText("Day")).toHaveValue("");
+});

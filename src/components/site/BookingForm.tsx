@@ -61,6 +61,16 @@ export function BookingForm({ service, onServiceChange }: BookingFormProps) {
     setMinDate(earliestBookingDate(new Date()));
   }, []);
 
+  const confirmationHeading = useRef<HTMLHeadingElement>(null);
+  const dayInput = useRef<HTMLInputElement>(null);
+  const wasConfirmed = useRef(false);
+
+  useEffect(() => {
+    if (confirmed) confirmationHeading.current?.focus();
+    else if (wasConfirmed.current) dayInput.current?.focus();
+    wasConfirmed.current = Boolean(confirmed);
+  }, [confirmed]);
+
   // Wait for the error descriptions to render. Editing a field should never move focus.
   const invalidSubmission = useRef<HTMLFormElement | null>(null);
   useEffect(() => {
@@ -129,7 +139,9 @@ export function BookingForm({ service, onServiceChange }: BookingFormProps) {
         <span className="flex size-12 items-center justify-center rounded-full bg-accent text-accent-foreground">
           <CalendarCheck className="size-6" />
         </span>
-        <h3 className="text-3xl font-bold">Your clean is reserved.</h3>
+        <h3 ref={confirmationHeading} tabIndex={-1} className="text-3xl font-bold">
+          Your clean is reserved.
+        </h3>
         <p className="max-w-md text-muted-foreground">
           {confirmed.service} on {formatDate(confirmed.date)} at {confirmed.timeSlot}. We'll be in
           touch at {confirmed.email} to confirm the details.
@@ -203,6 +215,7 @@ export function BookingForm({ service, onServiceChange }: BookingFormProps) {
             Day
           </Label>
           <Input
+            ref={dayInput}
             id="date"
             type="date"
             min={minDate}
