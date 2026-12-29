@@ -58,7 +58,23 @@ export function BookingForm({ service, onServiceChange }: BookingFormProps) {
   const [minDate, setMinDate] = useState("");
 
   useEffect(() => {
-    setMinDate(earliestBookingDate(new Date()));
+    let timer: number;
+    const refresh = () => {
+      const now = new Date();
+      setMinDate(earliestBookingDate(now));
+
+      // Schedule by local midnight because daylight saving can change the length of a day.
+      const midnight = new Date(now).setHours(24, 0, 0, 0);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(refresh, midnight - now.getTime());
+    };
+
+    refresh();
+    window.addEventListener("focus", refresh);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("focus", refresh);
+    };
   }, []);
 
   const confirmationHeading = useRef<HTMLHeadingElement>(null);
