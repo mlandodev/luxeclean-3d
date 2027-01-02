@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 
 import { BookingForm } from "@/components/site/BookingForm";
@@ -100,4 +100,34 @@ it("moves focus to the confirmation and then to the next booking day", async () 
   fireEvent.click(another);
   expect(screen.getByLabelText("Day")).toHaveFocus();
   expect(screen.getByLabelText("Day")).toHaveValue("");
+});
+
+it("refreshes the first bookable day at local midnight and when returning to the tab", () => {
+  vi.useFakeTimers();
+  try {
+    vi.setSystemTime(new Date(2026, 11, 31, 23, 59, 59));
+    const { unmount } = render(
+      <QueryClientProvider client={new QueryClient()}>
+        <BookingForm service={SERVICES[0]} onServiceChange={vi.fn()} />
+      </QueryClientProvider>,
+    );
+
+    const day = screen.getByLabelText<HTMLInputElement>("Day");
+    expect(day.min).toBe("2027-01-01");
+    fireEvent.change(day, { target: { value: "2027-01-06" } });
+
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(day.min).toBe("2027-01-02");
+
+    // Simulate a sleeping browser that missed two midnight timers.
+    vi.setSystemTime(new Date(2027, 0, 3, 9));
+    fireEvent.focus(window);
+    expect(day.min).toBe("2027-01-04");
+    expect(day).toHaveValue("2027-01-06");
+    unmount();
+  } finally {
+    vi.useRealTimers();
+  }
 });
